@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GMM Fraud Detection Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 600px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px #ccc;
+        }
+        input {
+            width: 120px;
+            padding: 5px;
+            margin: 5px;
+        }
+        button {
+            padding: 12px 20px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>GMM Fraud Detection Demo</h1>
+
+<div class="container">
+    <p>Enter 29 features below and click Predict:</p>
+
+    <div id="inputs"></div>
+
+    <br><br>
+    <button onclick="predict()">Predict Fraud</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // auto-create 29 inputs
+    let inputDiv = document.getElementById("inputs");
+    for (let i = 1; i <= 29; i++) {
+        let input = document.createElement("input");
+        input.type = "number";
+        input.step = "any";
+        input.placeholder = "Feature " + i;
+        input.id = "f" + i;
+        inputDiv.appendChild(input);
+    }
+
+    async function predict() {
+        let features = [];
+        for (let i = 1; i <= 29; i++) {
+            let val = document.getElementById("f" + i).value;
+            if (val === "") {
+                alert("Please fill Feature " + i);
+                return;
+            }
+            features.push(parseFloat(val));
+        }
+
+        let data = { features: features };
+
+        let res = await fetch("http://127.0.0.1:5000/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        let json = await res.json();
+        document.getElementById("result").innerHTML =
+            "Prediction: " + json.label + "<br>Score: " + json.score.toFixed(4);
+    }
+</script>
+
+</body>
+</html>
