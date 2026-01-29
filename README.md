@@ -36,25 +36,12 @@ Gaussian Mixture Model (GMM)
 
 ## 📁 Project Structure
 GMM-Fraud-Detection/
+GMM-Fraud-Detection/
 │
-├── app.py                         # Flask backend application
-├── test_api.py                    # API testing script
-│
+├── app.py
+├── screenshot.png
 ├── templates/
-│   ├── index.html                 # Main web interface
-│   └── result.html                # Result display page
-│
-├── models/
-│   ├── gmm_fraud.pkl              # Trained GMM model
-│   ├── scaler.pkl                 # Feature scaler
-│   └── pca.pkl                    # PCA model
-│
-├── notebooks/
-│   ├── GMM_Anomaly_Detection.ipynb
-│   ├── gmm_fraud.ipynb
-│   ├── Untitled.ipynb
-│   ├── Untitled1.ipynb
-│   └── Untitled2.ipynb
+│   └── index.html
 │
 ├── requirements.txt               # Project dependencies
 └── README.md                      # Documentation
